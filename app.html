@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App | Ancrypt Lounge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom border-dark sticky-top px-4 py-2" style="border-bottom-width:3.5px!important;">
+        <div class="container-fluid" style="max-width:1400px;margin:0 auto;">
+            <a href="index.html" class="logo text-decoration-none">
+                <img src="assets/logo.png" alt="AnCrypt Logo" style="height: 35px; width: auto;">
+                <span>AnCrypt<span class="text-green">Hub</span></span>
+            </a>
+            <div class="d-flex gap-1">
+                <a href="app.html" class="nav-link-custom active">App Lounge</a>
+                <a href="about.html" class="nav-link-custom">Tech Stack</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            💩 FARTCOIN: $0.0005 (+150%) &nbsp;|&nbsp; 🐸 PEPE: $0.00000985 (+15.2%) &nbsp;|&nbsp; 🐕 DOGE: $0.155 (+8.5%) &nbsp;|&nbsp; 🪙 BTC: $66,558.41 (-0.5%) &nbsp;|&nbsp; 💠 ETH: $3,450.20 (+1.2%) &nbsp;|&nbsp; ◎ SOL: $145.80 (+5.4%) &nbsp;|&nbsp; 🐶 SHIB: $0.00002410 (-3.1%) &nbsp;|&nbsp; 🎩 WIF: $2.41 (+6.8%)
+        </div>
+    </div>
+
+    <main class="app-layout">
+
+        <section id="crypto" class="reveal">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Degen Radar</div>
+                    <div class="section-sub">Live Tracker Simulation</div>
+                </div>
+                <div class="section-controls">
+                    <div class="scroll-filter" id="category-scroll-filter">
+                        <button class="scroll-filter-btn active" data-value="meme" onclick="setCategoryFilter('meme', this)">Meme</button>
+                        <button class="scroll-filter-btn" data-value="major" onclick="setCategoryFilter('major', this)">Majors</button>
+                        <button class="scroll-filter-btn" data-value="defi" onclick="setCategoryFilter('defi', this)">DeFi</button>
+                        <button class="scroll-filter-btn" data-value="custom" onclick="setCategoryFilter('custom', this)">Custom</button>
+                    </div>
+                    <button id="custom-edit-btn" onclick="openModal()" class="btn-main btn-sm-main" style="display:none;white-space:nowrap;">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-mode="grid" onclick="setViewMode('grid')" title="Grid"><i class="fa-solid fa-grip"></i></button>
+                        <button class="view-btn" data-mode="list" onclick="setViewMode('list')" title="List"><i class="fa-solid fa-list"></i></button>
+                        <button class="view-btn" data-mode="compact" onclick="setViewMode('compact')" title="Compact"><i class="fa-solid fa-table-cells-large"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div id="crypto-container" class="crypto-grid"></div>
+        </section>
+
+        <section id="chat" class="chat-section reveal" style="transition-delay:.15s;">
+            <div class="chat-identity-bar">
+                <label><i class="fa-solid fa-user-secret me-1"></i> Nama:</label>
+                <input type="text" id="chat-name" class="identity-input" placeholder="Kosongkan untuk Anon...">
+            </div>
+            <div class="chat-wrapper">
+                <div class="chat-header">
+                    <span class="chat-header-title">Anon Chat</span>
+                    <div class="chat-status"><i class="fa-solid fa-circle-check"></i> Connected</div>
+                </div>
+                <div id="chat-box" class="chat-box"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" class="input-brutal" placeholder="Ketik pesan..." onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()" class="btn-main btn-sm-main" style="white-space:nowrap;">Send <i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- coin picker -->
+    <div class="modal fade" id="coinModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border border-dark border-3 rounded-0" style="box-shadow:8px 8px 0 #0a0f0a;">
+                <div class="modal-header border-bottom border-dark border-2 rounded-0 pb-3">
+                    <div>
+                        <h5 class="modal-title" style="font-family:'Bebas Neue',sans-serif;font-size:1.75rem;letter-spacing:.04em;">Custom Watchlist</h5>
+                        <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#3D5247;">
+                            Pilih coin — maks. 12 &nbsp;|&nbsp; <span id="picker-selected-count">0</span> terpilih
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" onclick="closeModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="coin-picker-grid" class="coin-picker-grid"></div>
+                </div>
+                <div class="modal-footer border-top border-dark border-2 rounded-0 justify-content-between">
+                    <span id="picker-hint" style="font-size:.78rem;font-weight:700;color:#3D5247;">Klik coin untuk toggle pilihan</span>
+                    <div class="d-flex gap-2">
+                        <button class="btn-main btn-main-outline btn-sm-main" data-bs-dismiss="modal" onclick="closeModal()">Batal</button>
+                        <button class="btn-main btn-sm-main" onclick="applyCustom()">Terapkan ✓</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
